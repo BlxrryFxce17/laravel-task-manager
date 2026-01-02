@@ -1,6 +1,6 @@
 # Simple Task Management System
 
-A **single‑user** task management web application built with Laravel 11 and MySQL. It allows creating, viewing, updating, completing, and deleting tasks with priorities and statuses as specified in the Techpath intern assessment. [file:1]
+A **single‑user** task management web application built with Laravel 11 and MySQL. It allows creating, viewing, updating, completing, and deleting tasks with priorities and statuses as specified in the Techpath intern assessment.
 
 ## Features
 
@@ -10,13 +10,13 @@ A **single‑user** task management web application built with Laravel 11 and My
   - Title (required)  
   - Description (optional)  
   - Priority: `low`, `medium`, `high`  
-  - Status: `pending`, `completed` [file:1]  
+  - Status: `pending`, `completed`  
 - Task listing with:
   - Status filter (All / Pending / Completed)  
   - Priority and status badges  
   - Created date display  
   - Pagination for long lists  
-- Clean MVC structure, resource routing, and Laravel form validation. [file:1]
+- Clean MVC structure, resource routing, and Laravel form validation.
 
 ## Tech Stack
 
@@ -24,7 +24,7 @@ A **single‑user** task management web application built with Laravel 11 and My
 - Laravel 11  
 - MySQL (via XAMPP)  
 - Blade templates + Bootstrap 5 for UI  
-- Git/GitHub for version control and submission. [file:1]
+- Git/GitHub for version control and submission.
 
 ## Project Structure (Key Parts)
 
@@ -52,7 +52,7 @@ A **single‑user** task management web application built with Laravel 11 and My
 - `status` – enum: `pending`, `completed` (default: `pending`)  
 - `created_at`, `updated_at` – timestamps  
 
-This design matches the assessment description for allowed priorities and statuses and keeps data consistent. [file:1]
+This design matches the assessment description for allowed priorities and statuses and keeps data consistent. 
 
 ## Setup Instructions
 
@@ -61,7 +61,7 @@ This design matches the assessment description for allowed priorities and status
 - PHP 8.1+ (PHP 8.2 recommended)  
 - Composer  
 - MySQL (e.g. XAMPP MySQL)  
-- Git (for cloning). [file:1]
+- Git (for cloning). 
 
 ### 1. Clone the repository
 
@@ -92,7 +92,7 @@ php artisan key:generate
 
 3. Create a MySQL database (for example using phpMyAdmin):
 
-- Database name: `task_manager`. [file:1]
+- Database name: `task_manager`. 
 
 4. Update `.env` with your DB credentials:
 
@@ -158,9 +158,7 @@ Form requests are validated server‑side, so required fields (like title) are e
   - All create and update actions validate title, priority, and status to prevent invalid combinations.  
 
 - **Enums for Priority/Status**  
-  - `priority` and `status` are enums to strictly follow the allowed values from the assessment (low/medium/high and pending/completed). [file:1]  
+  - `priority` and `status` are enums to strictly follow the allowed values from the assessment (low/medium/high and pending/completed). 
 
 - **UX Enhancements (Bonus)**  
-  - Status filter, colored badges, row highlighting, and pagination provide a better user experience than just a basic CRUD table, showing attention to detail beyond the minimum requirements. [file:1]
-
-## License
+  - Status filter, colored badges, row highlighting, and pagination provide a better user experience than just a basic CRUD table, showing attention to detail beyond the minimum requirements.
