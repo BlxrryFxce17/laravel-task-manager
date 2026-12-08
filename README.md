@@ -1,6 +1,20 @@
-# Simple Task Management System
+<div align="center">
+  <h1>Laravel Task Manager</h1>
+  <p>A single-user task manager for creating, prioritizing, filtering, and completing tasks. Built for the Techpath intern assessment.</p>
+  <p>
+    <a href="#getting-started"><img src="https://img.shields.io/badge/Getting_Started-D14732?style=for-the-badge" alt="Getting Started"></a>
+    <a href="app/Http/Controllers/TaskController.php"><img src="https://img.shields.io/badge/Task_Controller-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Task Controller"></a>
+    <a href="#database-design"><img src="https://img.shields.io/badge/Database_Design-334155?style=for-the-badge" alt="Database Design"></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Laravel_12-D63C35?style=for-the-badge&amp;logo=laravel&amp;logoColor=white" alt="Laravel 12">
+    <img src="https://img.shields.io/badge/PHP_8.2%2B-777BB4?style=for-the-badge&amp;logo=php&amp;logoColor=white" alt="PHP 8.2+">
+    <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&amp;logo=mysql&amp;logoColor=white" alt="MySQL">
+    <img src="https://img.shields.io/badge/Bootstrap_5-7952B3?style=for-the-badge&amp;logo=bootstrap&amp;logoColor=white" alt="Bootstrap 5">
+  </p>
+</div>
 
-A **single‑user** task management web application built with Laravel 11 and MySQL. It allows creating, viewing, updating, completing, and deleting tasks with priorities and statuses as specified in the Techpath intern assessment.
+---
 
 ## Features
 
@@ -20,8 +34,8 @@ A **single‑user** task management web application built with Laravel 11 and My
 
 ## Tech Stack
 
-- PHP 8.2 (CLI)  
-- Laravel 11  
+- PHP 8.2+ (CLI)  
+- Laravel 12  
 - MySQL (via XAMPP)  
 - Blade templates + Bootstrap 5 for UI  
 - Git/GitHub for version control and submission.
@@ -54,11 +68,11 @@ A **single‑user** task management web application built with Laravel 11 and My
 
 This design matches the assessment description for allowed priorities and statuses and keeps data consistent. 
 
-## Setup Instructions
+## Getting Started
 
 ### Prerequisites
 
-- PHP 8.1+ (PHP 8.2 recommended)  
+- PHP 8.2 or newer with the PDO MySQL extension  
 - Composer  
 - MySQL (e.g. XAMPP MySQL)  
 - Git (for cloning). 
@@ -66,8 +80,8 @@ This design matches the assessment description for allowed priorities and status
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>.git
-cd task-manager
+git clone https://github.com/BlxrryFxce17/laravel-task-manager.git
+cd laravel-task-manager
 ```
 
 ### 2. Install PHP dependencies
@@ -82,6 +96,7 @@ composer install
 
 ```bash
 cp .env.example .env
+# PowerShell: Copy-Item .env.example .env
 ```
 
 2. Generate application key:
@@ -101,11 +116,11 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=task_manager
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=your_local_mysql_user
+DB_PASSWORD=your_local_mysql_password
 ```
 
-(Adjust `DB_USERNAME` and `DB_PASSWORD` if your MySQL setup is different.)
+Use your local database credentials. The example environment defaults to SQLite, so set `DB_CONNECTION=mysql` for this setup.
 
 ### 4. Run migrations
 
@@ -125,7 +140,7 @@ Open the app in your browser:
 
 - `http://127.0.0.1:8000`
 
-The root URL redirects to the task list page.
+The root URL redirects to the task list. The task views load Bootstrap from a CDN, so you do not need to build frontend assets to use them.
 
 ## Usage
 
@@ -161,4 +176,4 @@ Form requests are validated server‑side, so required fields (like title) are e
   - `priority` and `status` are enums to strictly follow the allowed values from the assessment (low/medium/high and pending/completed). 
 
 - **UX Enhancements (Bonus)**  
-  - Status filter, colored badges, row highlighting, and pagination provide a better user experience than just a basic CRUD table, showing attention to detail beyond the minimum requirements.
+  - The list shows status and priority badges, puts pending tasks first, and paginates after eight rows.
